@@ -181,6 +181,93 @@ button { color: inherit; }
 .deck-card:hover { transform: translateY(-5px); border-color: var(--chapter-accent); box-shadow: 0 42px 130px rgba(0, 0, 0, .7), 0 0 66px color-mix(in srgb, var(--chapter-accent) 16%, transparent); }
 .deck-card:focus-visible { outline: 2px solid var(--chapter-accent); outline-offset: 5px; }
 .deck-card img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+.feynman-card {
+  cursor: default;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(14px, 2vh, 24px);
+  padding: clamp(62px, 7vh, 78px) clamp(28px, 3.6vw, 58px) clamp(30px, 4vh, 46px);
+  text-align: left;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--chapter-accent) 10%, transparent), transparent 42%),
+    linear-gradient(160deg, rgba(7, 26, 38, .97), rgba(2, 10, 17, .96));
+}
+.feynman-card:hover { transform: none; }
+.feynman-card::after { width: 42%; height: 1px; right: 26px; bottom: 17px; border: 0; background: linear-gradient(90deg, transparent, var(--chapter-accent)); }
+.feynman-lead { max-width: 980px; }
+.feynman-lead > span,
+.feynman-grid small,
+.feynman-check > div > span {
+  display: block;
+  color: var(--chapter-accent);
+  font: 700 clamp(8px, .72vw, 11px) ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: .12em;
+}
+.feynman-lead h3 {
+  margin: 8px 0 9px;
+  color: #f3fcff;
+  font-size: clamp(25px, 2.65vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.feynman-lead > p {
+  max-width: 1050px;
+  margin: 0;
+  color: #c6dce1;
+  font-size: clamp(14px, 1.28vw, 20px);
+  line-height: 1.52;
+  letter-spacing: -.025em;
+}
+.feynman-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(12px, 1.8vw, 28px);
+}
+.feynman-grid > div {
+  position: relative;
+  min-width: 0;
+  padding: clamp(15px, 1.6vw, 25px) clamp(15px, 1.8vw, 28px) clamp(14px, 1.5vw, 23px) clamp(46px, 4vw, 66px);
+  border: 1px solid rgba(150, 206, 216, .14);
+  background: rgba(11, 38, 51, .54);
+}
+.feynman-icon {
+  position: absolute;
+  left: clamp(15px, 1.6vw, 25px);
+  top: clamp(14px, 1.45vw, 22px);
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--chapter-accent) 50%, transparent);
+  color: var(--chapter-accent);
+  font: 16px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.feynman-grid p { margin: 8px 0 0; color: #a9c2c9; font-size: clamp(12px, 1vw, 16px); line-height: 1.5; letter-spacing: -.018em; }
+.feynman-check {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-top: clamp(13px, 1.5vw, 22px);
+  border-top: 1px solid color-mix(in srgb, var(--chapter-accent) 34%, transparent);
+}
+.feynman-check > div { min-width: 0; }
+.feynman-check strong { display: block; margin-top: 7px; color: #e3f4f7; font-size: clamp(12px, 1.08vw, 17px); line-height: 1.4; }
+.feynman-check button {
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid color-mix(in srgb, var(--chapter-accent) 45%, transparent);
+  background: rgba(4, 18, 27, .72);
+  color: #a9c9cf;
+  cursor: zoom-in;
+  font-size: 10px;
+}
+.feynman-check button:hover { color: white; border-color: var(--chapter-accent); }
+.feynman-check button span { margin-left: 10px; color: var(--chapter-accent); }
+.feynman-card .deck-card-index { top: 20px; right: 20px; bottom: auto; left: auto; }
 .deck-card-index,
 .deck-card-zoom {
   position: absolute;
@@ -276,6 +363,8 @@ button { color: inherit; }
   .world-presence { width: 120px; padding: 11px; }
   .deck-align-left .world-presence { right: 1.5vw; }
   .deck-align-right .world-presence { left: 2vw; }
+  .feynman-card { padding-left: 34px; padding-right: 34px; }
+  .feynman-grid > div { padding-left: 50px; }
 }
 
 @media (max-width: 680px) {
@@ -301,6 +390,17 @@ button { color: inherit; }
   .menu-panel, .editor-panel { padding: 24px 20px; }
   .deck-slide-stage { padding: 86px 15px 76px 43px; align-items: center; }
   .deck-card { width: calc(100vw - 58px); padding: 4px; }
+  .feynman-card { aspect-ratio: auto; min-height: calc(100svh - 158px); max-height: calc(100svh - 142px); overflow-y: auto; gap: 12px; padding: 58px 17px 24px; }
+  .feynman-lead h3 { font-size: clamp(23px, 7.2vw, 31px); margin: 6px 0 8px; }
+  .feynman-lead > p { font-size: 13px; line-height: 1.45; }
+  .feynman-grid { grid-template-columns: 1fr; gap: 8px; }
+  .feynman-grid > div { padding: 11px 12px 11px 43px; }
+  .feynman-icon { left: 10px; top: 10px; width: 23px; height: 23px; font-size: 13px; }
+  .feynman-grid p { margin-top: 5px; font-size: 11px; line-height: 1.4; }
+  .feynman-check { align-items: flex-end; gap: 10px; padding-top: 10px; }
+  .feynman-check strong { font-size: 11px; margin-top: 4px; }
+  .feynman-check button { height: 34px; padding: 0 10px; font-size: 9px; }
+  .feynman-card .deck-card-index { top: 12px; right: 12px; }
   .deck-card-zoom { display: none; }
   .deck-card-index { left: 11px; bottom: 11px; padding: 5px 7px; }
   .deck-stage-meta { top: 67px; max-width: calc(100vw - 65px); padding: 7px 9px; }

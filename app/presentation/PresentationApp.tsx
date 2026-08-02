@@ -211,14 +211,41 @@ export function PresentationApp() {
             <div className="deck-stage-meta">
               <p>WORLD {chapter.number} <span>·</span> {chapter.label}</p>
               <h2>{slide.title}</h2>
-              <small>{chapter.route}</small>
+              <small>{slide.sourceTitle ? `원본 주제 · ${slide.sourceTitle}` : chapter.route}</small>
             </div>
-            <button className="deck-card" onClick={() => setFocusImage(slide.image)} aria-label={`${slide.title} 크게 보기`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={slide.image} alt={slide.title} />
-              <span className="deck-card-index">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
-              <span className="deck-card-zoom">클릭하여 확대</span>
-            </button>
+            {slide.custom ? (
+              <button className="deck-card deck-card-image" onClick={() => setFocusImage(slide.image)} aria-label={`${slide.title} 크게 보기`}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={slide.image} alt={slide.title} />
+                <span className="deck-card-index">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+                <span className="deck-card-zoom">클릭하여 확대</span>
+              </button>
+            ) : (
+              <article className="deck-card feynman-card">
+                <div className="feynman-lead">
+                  <span>먼저, 한 문장으로</span>
+                  <h3>{slide.title}</h3>
+                  <p>{slide.simple}</p>
+                </div>
+                <div className="feynman-grid">
+                  <div>
+                    <span className="feynman-icon" aria-hidden="true">≈</span>
+                    <small>이렇게 비유해 보세요</small>
+                    <p>{slide.analogy}</p>
+                  </div>
+                  <div>
+                    <span className="feynman-icon" aria-hidden="true">→</span>
+                    <small>생활 속에서는</small>
+                    <p>{slide.example}</p>
+                  </div>
+                </div>
+                <div className="feynman-check">
+                  <div><span>내가 설명해보기</span><strong>{slide.check}</strong></div>
+                  <button onClick={() => setFocusImage(slide.image)} aria-label={`${slide.sourceTitle ?? slide.title} 원본 장표 보기`}>원본 장표 보기 <span>↗</span></button>
+                </div>
+                <span className="deck-card-index">{String(index + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+              </article>
+            )}
             <div className="world-presence">
               <span>LIVE 3D PATH</span>
               <strong>{chapter.metric}</strong>
