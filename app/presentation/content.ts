@@ -10,6 +10,15 @@ export type Chapter = {
   slides: string[];
 };
 
+export type DeckSlide = {
+  id: string;
+  number: number;
+  title: string;
+  image: string;
+  chapterIndex: number;
+  kind: "cover" | "content" | "divider" | "reference";
+};
+
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 export const chapters: Chapter[] = [
@@ -85,3 +94,56 @@ export const chapters: Chapter[] = [
     slides: [asset("/slides/slide-24.png"), asset("/slides/slide-25.png"), asset("/slides/slide-26.png")],
   },
 ];
+
+const slideTitles = [
+  "시각적 사고",
+  "이 자료의 구성",
+  "무엇이 실제 변수인가",
+  "논점: 무엇이 실제 변수인가",
+  "계보: 세 계보의 수렴",
+  "인지의 엔진을 들여다보다",
+  "CTML의 세 가정",
+  "본유부하는 세 번째 통이 아니다",
+  "효과크기: 숫자는 누가 집계했는가",
+  "관계를 만드는 기법",
+  "기법 도감: 두 축으로 나눈다",
+  "마인드맵과 개념도",
+  "그리기의 생성 효과",
+  "통념을 반증하고 조건을 설계하다",
+  "반증된 통념 4종",
+  "유혹적 세부의 역설",
+  "설계 원칙: 조건화된 형태로만",
+  "완결성과 부하를 함께 다루다",
+  "완결성 및 부하 절감",
+  "기법 선택 2축 매트릭스",
+  "학습자 시각 산출물 평가 루브릭",
+  "현장 적용 체크리스트",
+  "검수하고 한계를 남기다",
+  "한계와 연구 공백",
+  "핵심 메시지 요약",
+  "참고문헌 및 근거 등급",
+];
+
+const chapterForSlide = [
+  0, 0, 0, 0, 0,
+  1, 1, 1, 1,
+  2, 2, 2, 2,
+  3, 3, 3, 3,
+  4, 4, 4, 4, 4,
+  5, 5, 5, 5,
+];
+
+const dividers = new Set([3, 6, 10, 14, 18, 23]);
+
+export const deckSlides: DeckSlide[] = slideTitles.map((title, index) => ({
+  id: `slide-${String(index + 1).padStart(2, "0")}`,
+  number: index + 1,
+  title,
+  image: asset(`/slides/slide-${String(index + 1).padStart(2, "0")}.png`),
+  chapterIndex: chapterForSlide[index],
+  kind: index === 0 ? "cover" : index === 25 ? "reference" : dividers.has(index + 1) ? "divider" : "content",
+}));
+
+export const chapterStartSlides = chapters.map((_, chapterIndex) =>
+  deckSlides.findIndex((slide) => slide.chapterIndex === chapterIndex),
+);
