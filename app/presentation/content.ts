@@ -10,6 +10,8 @@ export type Chapter = {
   slides: string[];
 };
 
+const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
+
 export const chapters: Chapter[] = [
   {
     id: "question",
@@ -20,7 +22,7 @@ export const chapters: Chapter[] = [
     route: "핵심 질문 → 세 계보의 수렴",
     metric: "질문의 해상도",
     accent: "#17d7e8",
-    slides: ["/slides/slide-04.png", "/slides/slide-05.png"],
+    slides: [asset("/slides/slide-04.png"), asset("/slides/slide-05.png")],
   },
   {
     id: "cognition",
@@ -31,7 +33,7 @@ export const chapters: Chapter[] = [
     route: "이중채널 → 작업기억 → 효과크기",
     metric: "처리 비용",
     accent: "#53f2bc",
-    slides: ["/slides/slide-07.png", "/slides/slide-08.png", "/slides/slide-09.png"],
+    slides: [asset("/slides/slide-07.png"), asset("/slides/slide-08.png"), asset("/slides/slide-09.png")],
   },
   {
     id: "methods",
@@ -42,7 +44,7 @@ export const chapters: Chapter[] = [
     route: "기법 도감 → 개념도 → 드로잉",
     metric: "관계의 외부화",
     accent: "#60a5fa",
-    slides: ["/slides/slide-11.png", "/slides/slide-12.png", "/slides/slide-13.png"],
+    slides: [asset("/slides/slide-11.png"), asset("/slides/slide-12.png"), asset("/slides/slide-13.png")],
   },
   {
     id: "validation",
@@ -53,7 +55,7 @@ export const chapters: Chapter[] = [
     route: "신화 → 유혹적 디테일 → 조건부 원칙",
     metric: "신호 대 장식",
     accent: "#f6bd44",
-    slides: ["/slides/slide-15.png", "/slides/slide-16.png", "/slides/slide-17.png"],
+    slides: [asset("/slides/slide-15.png"), asset("/slides/slide-16.png"), asset("/slides/slide-17.png")],
   },
   {
     id: "execution",
@@ -65,10 +67,10 @@ export const chapters: Chapter[] = [
     metric: "실행 가능성",
     accent: "#fb7185",
     slides: [
-      "/slides/slide-19.png",
-      "/slides/slide-20.png",
-      "/slides/slide-21.png",
-      "/slides/slide-22.png",
+      asset("/slides/slide-19.png"),
+      asset("/slides/slide-20.png"),
+      asset("/slides/slide-21.png"),
+      asset("/slides/slide-22.png"),
     ],
   },
   {
@@ -80,6 +82,6 @@ export const chapters: Chapter[] = [
     route: "한계 → 종합 → 참고문헌",
     metric: "다음 검증 좌표",
     accent: "#c4b5fd",
-    slides: ["/slides/slide-24.png", "/slides/slide-25.png", "/slides/slide-26.png"],
+    slides: [asset("/slides/slide-24.png"), asset("/slides/slide-25.png"), asset("/slides/slide-26.png")],
   },
 ];
