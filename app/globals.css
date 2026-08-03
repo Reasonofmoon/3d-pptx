@@ -30,6 +30,7 @@ button { color: inherit; }
 .position-label { color: #78939d; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; margin-right: 10px; }
 .quiet-button, .icon-button { border: 1px solid var(--line); background: rgba(8, 28, 41, .72); cursor: pointer; transition: .25s ease; }
 .quiet-button { height: 38px; padding: 0 15px; color: #bfe7ec; font-size: 12px; }
+.blog-link { display: inline-flex; align-items: center; text-decoration: none; }
 .icon-button { width: 38px; height: 38px; display: grid; place-items: center; font-size: 17px; }
 .quiet-button:hover, .icon-button:hover { border-color: rgba(23,215,232,.6); background: rgba(13,50,66,.86); }
 
