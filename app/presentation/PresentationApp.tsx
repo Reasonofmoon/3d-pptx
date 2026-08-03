@@ -7,6 +7,7 @@ import { WorldScene } from "./WorldScene";
 type ImageMap = Record<string, string[]>;
 type RuntimeSlide = DeckSlide & { custom?: boolean; customIndex?: number };
 const STORAGE_KEY = "visual-thinking-custom-images-v1";
+const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 function readLocalImages(): ImageMap {
   if (typeof window === "undefined") return {};
@@ -176,6 +177,7 @@ export function PresentationApp() {
         </button>
         <div className="top-actions">
           <span className="position-label">{String(active + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+          <a className="quiet-button blog-link" href={`${BASE_PATH}/blog/`}>제작기</a>
           <button className="quiet-button" onClick={() => setEditorOpen(true)}>장표 추가</button>
           <button className="icon-button" onClick={() => setFocusImage(currentSlide.image)} aria-label="현재 장표 확대">⌗</button>
           <button className="icon-button" onClick={() => document.documentElement.requestFullscreen?.()} aria-label="전체 화면">↗</button>
